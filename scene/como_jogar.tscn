@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/como_jogar.gd" id="1_ycj7l"]
 [ext_resource type="FontFile" uid="uid://cmcwybliuqpe6" path="res://fonte/roboto/Roboto-Black.ttf" id="2_wy88c"]
-[ext_resource type="Texture2D" uid="uid://bbrcj01m5bt37" path="res://sprites/fundo-menu.png" id="3_fundo"]
+[ext_resource type="Texture2D" uid="uid://bbrcj01m5bt37" path="res://sprites/ui/fundo-menu.png" id="3_fundo"]
 
 [sub_resource type="FontVariation" id="FontVariation_titulo"]
 base_font = ExtResource("2_wy88c")

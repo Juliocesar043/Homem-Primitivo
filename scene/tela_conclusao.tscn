@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4ym0w6ym1uu"]
 
 [ext_resource type="Script" uid="uid://ctv5qsmjl2j5a" path="res://scripts/tela_conclusao.gd" id="1_a42ux"]
-[ext_resource type="Texture2D" uid="uid://bldbitiwvbc33" path="res://sprites/telaVitoria.png" id="2_vitoria"]
+[ext_resource type="Texture2D" uid="uid://bldbitiwvbc33" path="res://sprites/ui/telaVitoria.png" id="2_vitoria"]
 
 [node name="TelaConclusao" type="CanvasLayer" unique_id=1874423134]
 layer = 100

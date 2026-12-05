@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://cmcwybliuqpe6" path="res://fonte/roboto/Roboto-Black.ttf" id="1_fa1tu"]
 [ext_resource type="Script" uid="uid://dy0fi0niufff6" path="res://scripts/menu_principal.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://cibj3idcns844" path="res://sprites/Botao Default.png" id="2_gmcsc"]
-[ext_resource type="Texture2D" uid="uid://c6j6gqdm7laim" path="res://sprites/Tela Menu.png" id="3_ikgqb"]
-[ext_resource type="Texture2D" uid="uid://dsmb7j410soal" path="res://sprites/Hover.png" id="3_ul6ys"]
+[ext_resource type="Texture2D" uid="uid://cibj3idcns844" path="res://sprites/ui/Botao Default.png" id="2_gmcsc"]
+[ext_resource type="Texture2D" uid="uid://c6j6gqdm7laim" path="res://sprites/ui/Tela Menu.png" id="3_ikgqb"]
+[ext_resource type="Texture2D" uid="uid://dsmb7j410soal" path="res://sprites/ui/Hover.png" id="3_ul6ys"]
 
 [sub_resource type="FontVariation" id="FontVariation_yoex3"]
 base_font = ExtResource("1_fa1tu")
