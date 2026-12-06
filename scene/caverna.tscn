@@ -8380,10 +8380,6 @@ texture = ExtResource("4_qosns")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3seht"]
 texture = ExtResource("4_0gowq")
 texture_region_size = Vector2i(64, 64)
-10:3/0 = 0
-16:3/0 = 0
-16:10/0 = 0
-2:20/0 = 0
 5:3/size_in_atlas = Vector2i(2, 1)
 5:3/0 = 0
 5:5/size_in_atlas = Vector2i(2, 2)

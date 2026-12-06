@@ -19,6 +19,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var panel := $CenterContainer/PanelContainer
 	panel.position = (size - panel.size) / 2.0
+	$CenterContainer/PanelContainer/MainVBox/ScrollContainer.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	$CenterContainer/PanelContainer/MainVBox/ScrollContainer.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 
 func _on_close_button_pressed() -> void:

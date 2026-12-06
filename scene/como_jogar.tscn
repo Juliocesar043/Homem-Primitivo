@@ -122,6 +122,7 @@ custom_minimum_size = Vector2(0, 2)
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/MainVBox"]
 layout_mode = 3
+size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = SubResource("Theme_gk8n5")
 
@@ -151,10 +152,15 @@ theme_override_colors/font_color = Color(1, 0.843137, 0.2, 1)
 
 [node name="Instruction1" type="Label" parent="CenterContainer/PanelContainer/MainVBox/ScrollContainer/ContentVBox"]
 layout_mode = 2
-text = "A: Mover para a esquerda
-D: Mover para a direita"
+text = "A: Mover para a esquerda"
 autowrap_enabled = true
-theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Instruction1Right" type="Label" parent="CenterContainer/PanelContainer/MainVBox/ScrollContainer/ContentVBox"]
+layout_mode = 2
+text = "D: Mover para a direita"
+autowrap_enabled = true
 theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
 

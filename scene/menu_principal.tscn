@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cibj3idcns844" path="res://sprites/ui/Botao Default.png" id="2_gmcsc"]
 [ext_resource type="Texture2D" uid="uid://c6j6gqdm7laim" path="res://sprites/ui/Tela Menu.png" id="3_ikgqb"]
 [ext_resource type="Texture2D" uid="uid://dsmb7j410soal" path="res://sprites/ui/Hover.png" id="3_ul6ys"]
+[ext_resource type="FontFile" uid="uid://biynurcfehxl0" path="res://fonte/PressStart2P-Regular.ttf" id="4_pixel"]
 
 [sub_resource type="FontVariation" id="FontVariation_yoex3"]
 base_font = ExtResource("1_fa1tu")
@@ -421,15 +422,23 @@ default_font = SubResource("FontFile_b574n")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5y2f6"]
 texture = ExtResource("2_gmcsc")
+content_margin_top = 0.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ns3he"]
 texture = ExtResource("3_ul6ys")
+content_margin_top = 0.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8no0"]
 texture = ExtResource("2_gmcsc")
+content_margin_top = 0.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fa1tu"]
 texture = ExtResource("3_ul6ys")
+content_margin_top = 0.0
+content_margin_bottom = 8.0
 
 [node name="MenuPrincipal" type="Control" unique_id=222911249]
 layout_mode = 3
@@ -473,26 +482,37 @@ grow_vertical = 2
 theme = SubResource("Theme_fa1tu")
 
 [node name="IniciarJogo" type="Button" parent="VBoxContainer" unique_id=1525507987]
-custom_minimum_size = Vector2(160, 70)
+custom_minimum_size = Vector2(180, 70)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = SubResource("Theme_a6518")
-theme_override_fonts/font = SubResource("FontVariation_5y2f6")
+theme_override_fonts/font = ExtResource("4_pixel")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_5y2f6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ns3he")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ns3he")
 theme_override_styles/focus = SubResource("StyleBoxTexture_ns3he")
 text = "Iniciar"
+alignment = 1
 
 [node name="ComoJogar" type="Button" parent="VBoxContainer" unique_id=1955548206]
-custom_minimum_size = Vector2(160, 50)
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_pixel")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_y8no0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_fa1tu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fa1tu")
 theme_override_styles/focus = SubResource("StyleBoxTexture_fa1tu")
 text = "Como jogar?"
+alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/IniciarJogo" to="." method="_on_iniciar_jogo_pressed"]
 [connection signal="pressed" from="VBoxContainer/ComoJogar" to="." method="_on_como_jogar_pressed"]

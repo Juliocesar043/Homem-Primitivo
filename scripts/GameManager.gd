@@ -51,22 +51,22 @@ func _tocarSomVitoria() -> void:
 	if AudioManager != null and AudioManager.has_method("tocarSom"):
 		AudioManager.tocarSom("vitoria")
 
-func perderVida() -> void:
+func perderVida() -> bool:
 	var player = get_tree().get_first_node_in_group("player")
 	
 	if not player:
-		return
+		return false
 
 	if player.has_method("possuiSistemaDeVida") and not player.possuiSistemaDeVida():
-		return
+		return false
 		
 	if player.has_method("podeReceberDano"):
 		if not player.podeReceberDano():
-			return
+			return false
 	
 	_descontarVida()
 	_aplicarDanoNoJogador(player)
-	_verificarGameOver()
+	return _verificarGameOver()
 
 func _descontarVida() -> void:
 	vidas -= 1
@@ -79,8 +79,10 @@ func _aplicarDanoNoJogador(player: Node) -> void:
 	if player.has_method("atualizarVidas"):
 		player.atualizarVidas(vidas)
 
-func _verificarGameOver() -> void:
+func _verificarGameOver() -> bool:
 	if vidas <= 0:
 		print("Game Over! Recomeçando...")
 		vidas = 3 # Reseta as vidas para 3
 		get_tree().reload_current_scene()
+		return true
+	return false

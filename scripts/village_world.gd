@@ -101,8 +101,11 @@ func _process(_delta: float) -> void:
 				return
 
 	if jogador.global_position.y > 200:
-		GameManager.perderVida()
+		if GameManager.perderVida():
+			return
 		await get_tree().create_timer(1.0).timeout
+		if not is_inside_tree() or not is_instance_valid(jogador):
+			return
 		jogador.global_position = NASCIMENTO_VILA
 
 func _aoJogadorEntrarNaArea(body: Node, area: Area2D) -> void:
