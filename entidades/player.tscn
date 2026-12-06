@@ -227,7 +227,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(135, 54)
+size = Vector2(220, 120)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80po8"]
 atlas = ExtResource("5_opfg8")
@@ -267,7 +267,7 @@ limit_bottom = 200
 [node name="AtaqueFolha" type="Area2D" parent="." unique_id=1708947523 groups=["ataque"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AtaqueFolha" unique_id=2113162582]
-position = Vector2(87, 4)
+position = Vector2(120, -4)
 shape = SubResource("RectangleShape2D_xrivr")
 disabled = true
 
