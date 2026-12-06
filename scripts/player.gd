@@ -8,6 +8,7 @@ const forcaPulo: float = -600.0
 const forcaKnockback: float = 350.0
 const limiteQuedaY: float = 1000.0
 const velocidadeNado: float = 180.0
+const ASSISTENTE_PLATAFORMA_SCRIPT := preload("res://scripts/assistente_plataforma.gd")
 
 # ==============================================================================
 # REFERÊNCIAS DE NÓS
@@ -35,6 +36,7 @@ var estaTomandoDano: bool = false
 var estaInvulneravel: bool = false
 var posicaoNascimento: Vector2 = Vector2.ZERO
 var sistemaVidaAtivo: bool = true
+var assistentePlataforma: AssistentePlataforma = null
 
 # ==============================================================================
 # VARIÁVEIS DE ESTADO (LAGO E NADO)
@@ -52,6 +54,11 @@ signal itemAlterado(novoItem: Item)
 # ==============================================================================
 func _ready() -> void:
 	add_to_group("player")
+	floor_snap_length = 8.0
+	floor_constant_speed = true
+	assistentePlataforma = ASSISTENTE_PLATAFORMA_SCRIPT.new()
+	assistentePlataforma.name = "AssistentePlataforma"
+	add_child(assistentePlataforma)
 	sistemaVidaAtivo = not _estaNaFaseDoLago()
 	_configurarInterface()
 	
@@ -133,6 +140,9 @@ func _processarTerra(delta: float) -> void:
 		_pararSomDePasso()
 		return
 	
+	if assistentePlataforma:
+		assistentePlataforma.atualizar(delta, is_on_floor())
+	
 	_aplicarGravidade(delta)
 	_processarEntradasDeAcao()
 	
@@ -142,7 +152,7 @@ func _processarTerra(delta: float) -> void:
 		velocity.x = direcao * velocidadeMovimento
 		
 		# Lógica de passos ao caminhar no chão
-		if is_on_floor():
+		if _estaVisualmenteNoChao():
 			tempoProximoPasso -= delta
 			if tempoProximoPasso <= 0.0:
 				_tocarSomDePasso()
@@ -245,6 +255,8 @@ func _processarNado(delta: float) -> void:
 func _on_area_agua_body_entered(body: Node2D) -> void:
 	if body == self:
 		estaNadando = true
+		if assistentePlataforma:
+			assistentePlataforma.resetar()
 
 func _on_area_agua_body_exited(body: Node2D) -> void:
 	if body == self:
@@ -254,7 +266,13 @@ func _on_area_agua_body_exited(body: Node2D) -> void:
 # LÓGICA DE AÇÕES
 # ==============================================================================
 func _processarEntradasDeAcao() -> void:
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept"):
+		if assistentePlataforma:
+			assistentePlataforma.registrar_pedido_pulo()
+		elif is_on_floor():
+			_pular()
+		
+	if assistentePlataforma and assistentePlataforma.consumir_pulo():
 		_pular()
 		
 	if Input.is_action_just_pressed("atacar") and not estaAtacando:
@@ -308,6 +326,8 @@ func receberDano() -> void:
 		
 	estaInvulneravel = true
 	estaTomandoDano = true
+	if assistentePlataforma:
+		assistentePlataforma.resetar()
 	
 	_aplicarKnockback()
 	
@@ -334,19 +354,25 @@ func _aplicarKnockback() -> void:
 # LÓGICA DE ANIMAÇÕES
 # ==============================================================================
 func _atualizarAnimacoes() -> void:
-	if is_on_floor() and estavaNoAr:
+	var noChaoVisual: bool = _estaVisualmenteNoChao()
+	if noChaoVisual and estavaNoAr:
 		estaPousando = true
 		animSprite.play("land")
 
-	estavaNoAr = not is_on_floor()
+	estavaNoAr = not noChaoVisual
 	
 	if estaAtacando:
 		return
 
-	if not is_on_floor():
+	if not noChaoVisual:
 		_atualizarAnimacoesAereas()
 	else:
 		_atualizarAnimacoesTerrestres()
+
+func _estaVisualmenteNoChao() -> bool:
+	if assistentePlataforma:
+		return assistentePlataforma.esta_visualmente_no_chao(velocity.y)
+	return is_on_floor()
 
 func _atualizarAnimacoesAereas() -> void:
 	if velocity.y < 0:
@@ -428,6 +454,8 @@ func definirPosicaoNascimento(posicao: Vector2) -> void:
 func reiniciarNaPosicaoNascimento() -> void:
 	global_position = posicaoNascimento
 	velocity = Vector2.ZERO
+	if assistentePlataforma:
+		assistentePlataforma.resetar()
 
 func _tocarSomSeguro(nomeSom: String, variarPitch: bool = false) -> void:
 	if AudioManager.has_method("tocarSom"):

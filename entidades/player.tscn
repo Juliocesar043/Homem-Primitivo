@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dnttd4elc76i4" path="res://sprites/player/assetsflorestaqueimando.png" id="5_opfg8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hdgg5"]
-radius = 4.3823814
-height = 125.66661
+radius = 23.0
+height = 130.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6td8g"]
 atlas = ExtResource("2_2qu0p")
@@ -249,7 +249,6 @@ script = ExtResource("1_2qu0p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=965297750]
 position = Vector2(-1, 0)
-scale = Vector2(5.2482886, 1.0344833)
 shape = SubResource("CapsuleShape2D_hdgg5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1527523247]
