@@ -2,7 +2,7 @@ res://entidades/player.tscn::487e4e8873ba5eef178dcd9a87d4bd01::1796571767::res:/
 res://scene/caverna.tscn::3a9b34131c0fe355cb6f4f877739405f::1796570220::res://.godot/exported/133200997/export-743a9b6052b848d5abae703757aaf944-caverna.scn
 res://scene/como_jogar.tscn::700d21977d1b8d00caf174b032019122::1796570220::res://.godot/exported/133200997/export-bceba1f9420ed9590b0c2f4749d44440-como_jogar.scn
 res://scene/Fase_Lago.tscn::aef7a36818a8473088a9a0b809e67d77::1796570220::res://.godot/exported/133200997/export-7e243d6cc58a3e2aa6733d565b6c63f1-Fase_Lago.scn
-res://scene/floresta.tscn::4887a248f98ffac9fefa7aa5323c78bc::1796571508::res://.godot/exported/133200997/export-e468646fd6e54440de6c5888d6a29a69-floresta.scn
+res://scene/floresta.tscn::e8b033b198ab82dad5df15985f256c7a::1796575511::res://.godot/exported/133200997/export-e468646fd6e54440de6c5888d6a29a69-floresta.scn
 res://scene/menu_principal.tscn::085b456020b7334a4f5738fab4872e87::1796570220::res://.godot/exported/133200997/export-0f6ea80e908b54a5f76aff26d8821da2-menu_principal.scn
 res://scene/tela_conclusao.tscn::49655d93471abcba00055452bb5ff857::1796570220::res://.godot/exported/133200997/export-b69a942362a3e868a52868ac38bd5ef8-tela_conclusao.scn
 res://scene/village.tscn::5bcc48646e3a3e78bc107de597caf1f6::1796570220::res://.godot/exported/133200997/export-8a6dfcf945769752b09f9b67c3c180fd-village.scn
